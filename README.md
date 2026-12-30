@@ -14,11 +14,12 @@
 |---|---|---|---|---|---|---|
 | `哔哩哔哩HD_2.5.1.apk` | `tv.danmaku.bilibilihd` | 2.5.1 | 2051100 | 23 | 35 | 大陆 HD 平板版，39 个 dex |
 | `bilibili_6.5.0.apks` → `base.apk` | `com.bilibili.app.in` | 6.5.0 | 9110200 | 24 | 36 | 国际版，33 个 dex（arm64_v8a split 另带 so） |
+| `哔哩哔哩_9.25.0.apk` | `tv.danmaku.bili` | 9.25.0 | — | — | — | 大陆手机版，39 个 dex；`docs/toy-navigation.md` 的分析样本 |
 
 两点说明：
 
-1. 两个包的内部类名完全一致（`tv.danmaku.biliplayerimpl.*`、`com.bilibili.pegasus.*`、`com.bilibili.ship.theseus.*`），是**同一套代码的不同 flavor**，可交叉验证；关键接口在两边都能找到相同实现。
-2. 样本不是大陆手机版 `tv.danmaku.bili`。HD 版与手机版同后端、同接口族，参数一致；但版本号不同，字段可能随版本增删。**复现请用上表版本**，换版本后先按 [tools/decompile-notes.md](tools/decompile-notes.md) 重新核对字段。
+1. 前两个包的内部类名完全一致（`tv.danmaku.biliplayerimpl.*`、`com.bilibili.pegasus.*`、`com.bilibili.ship.theseus.*`），是**同一套代码的不同 flavor**，可交叉验证；关键接口在两边都能找到相同实现。
+2. 前两个样本不是大陆手机版 `tv.danmaku.bili`。HD 版与手机版同后端、同接口族，参数一致；但版本号不同，字段可能随版本增删。**复现请用上表版本**，换版本后先按 [tools/decompile-notes.md](tools/decompile-notes.md) 重新核对字段。Toy 相关条目只基于 9.25.0，不保证向下兼容。
 
 反编译工具：jadx 1.5.6（`--single-class` 用于规避仅大小写不同的混淆类互相覆盖）。
 
@@ -148,6 +149,7 @@ docs/
   unknown.md                    未确认项
   seek.md                       拖动进度条的 seek 算法（全屏/非全屏）
   badge.md                      首页消息角标的数据源与刷新机制
+  toy-navigation.md             Toy 详情页 WebView、JSBridge 与导航守卫
 evidence/
   classes/                      关键反编译类（不含用户标识）
   packets/                      抓包样本（需打码后放入）
